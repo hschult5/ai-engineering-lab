@@ -1,3 +1,6 @@
+from math import isfinite
+
+
 def estimate_cost(
     input_tokens: int, output_tokens: int, price_in: float, price_out: float
 ) -> float:
@@ -14,19 +17,22 @@ def estimate_cost(
             provided prices.
 
     Raises:
-        ValueError: If any of the provided values is negative.
+        ValueError: If any of the provided values is negative or not finite.
     """
     if (
-        float(input_tokens) >= 0.0
-        and float(output_tokens) >= 0.0
-        and price_in >= 0.0
-        and price_out >= 0.0
+        input_tokens < 0.0
+        or not isfinite(input_tokens)
+        or output_tokens < 0.0
+        or not isfinite(output_tokens)
+        or price_in < 0.0
+        or not isfinite(price_in)
+        or price_out < 0.0
+        or not isfinite(price_out)
     ):
-        in_cost = (input_tokens / 1e6) * price_in
-        out_cost = (output_tokens / 1e6) * price_out
+        raise ValueError("All inputs must not be negative and finite.")
 
-        total_cost = in_cost + out_cost
-        return total_cost
+    in_cost = (input_tokens / 1e6) * price_in
+    out_cost = (output_tokens / 1e6) * price_out
 
-    else:
-        raise ValueError("All inputs must not be negative.")
+    total_cost = in_cost + out_cost
+    return total_cost

@@ -10,24 +10,32 @@ test_data_correct = [
     (0, 300, 2.5, 10.0, 0.003),
     (1200, 0, 2.5, 10.0, 0.003),
     (0, 0, 2.5, 10.0, 0.0),
-    (1200, 300, math.inf, 10.0, math.inf),
-    (1200, 300, 2.5, math.inf, math.inf),
 ]
 test_data_not_correct = [
     (-1, 300, 2.5, 10.0, ValueError),
     (1200, -1, 2.5, 10.0, ValueError),
     (1200, 300, -0.1, 10.0, ValueError),
     (1200, 300, 2.5, -10.0, ValueError),
+    (1200, 300, math.inf, 10.0, ValueError),
+    (1200, 300, 2.5, math.inf, ValueError),
 ]
 
 
-@pytest.mark.parametrize("a, b, c, d, expected", test_data_correct)
-def test_estimate_cost_correct(a, b, c, d, expected):
-    cost = estimate_cost(a, b, c, d)
+@pytest.mark.parametrize(
+    "input_tokens, output_tokens, price_in, price_out, expected", test_data_correct
+)
+def test_estimate_cost_correct(
+    input_tokens, output_tokens, price_in, price_out, expected
+):
+    cost = estimate_cost(input_tokens, output_tokens, price_in, price_out)
     assert isclose(cost, expected)
 
 
-@pytest.mark.parametrize("a, b, c, d, expected", test_data_not_correct)
-def test_estimate_cost_not_correct(a, b, c, d, expected):
+@pytest.mark.parametrize(
+    "input_tokens, output_tokens, price_in, price_out, expected", test_data_not_correct
+)
+def test_estimate_cost_not_correct(
+    input_tokens, output_tokens, price_in, price_out, expected
+):
     with pytest.raises(expected):
-        estimate_cost(a, b, c, d)
+        estimate_cost(input_tokens, output_tokens, price_in, price_out)
