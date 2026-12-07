@@ -1,8 +1,8 @@
-from tkinter.tix import INTEGER
-
-import pytest
 import math
 from math import isclose
+
+import pytest
+
 from ai_engineering_lab.cost import estimate_cost
 
 test_data_correct = [
@@ -20,10 +20,12 @@ test_data_not_correct = [
     (1200, 300, 2.5, -10.0, ValueError),
 ]
 
+
 @pytest.mark.parametrize("a, b, c, d, expected", test_data_correct)
 def test_estimate_cost_correct(a, b, c, d, expected):
     cost = estimate_cost(a, b, c, d)
     assert isclose(cost, expected)
+
 
 @pytest.mark.parametrize("a, b, c, d, expected", test_data_not_correct)
 def test_estimate_cost_not_correct(a, b, c, d, expected):
