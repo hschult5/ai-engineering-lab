@@ -36,3 +36,6 @@ jobs:
 
       - name: Run CI Tests
         run: uv run pytest
+
+permissions:
+  contents: read
