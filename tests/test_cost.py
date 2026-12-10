@@ -97,22 +97,18 @@ def test_estimate_cost_not_correct(
 
 
 @pytest.mark.parametrize(
-    "model_name, input_tokens, output_tokens, expected_message",
+    "model_name, input_tokens, expected_message",
     test_data_retrieve_cost_not_correct,
 )
-def test_retrieve_cost_not_correct(
-    model_name, input_tokens, output_tokens, expected_message
-):
+def test_retrieve_cost_not_correct(model_name, input_tokens, expected_message):
     with pytest.raises(ValueError, match=expected_message):
-        retrieve_cost(model_name, input_tokens, output_tokens)
+        retrieve_cost(model_name, input_tokens)
 
 
 @pytest.mark.parametrize(
-    "model_name, input_tokens, output_tokens, expected_output",
+    "model_name, input_tokens, expected_output",
     test_data_retrieve_cost_correct,
 )
-def test_retrieve_cost_correct(
-    model_name, input_tokens, output_tokens, expected_output
-):
-    cost = retrieve_cost(model_name, input_tokens, output_tokens)
+def test_retrieve_cost_correct(model_name, input_tokens, expected_output):
+    cost = retrieve_cost(model_name, input_tokens)
     assert isclose(cost[0], expected_output[0]) and isclose(cost[1], expected_output[1])
