@@ -1,3 +1,4 @@
+import json
 from math import isfinite
 
 
@@ -36,3 +37,42 @@ def estimate_cost(
 
     total_cost = in_cost + out_cost
     return total_cost
+
+
+def retrieve_cost(
+    model_name: str, input_tokens: int, output_tokens: int
+) -> tuple[float, float]:
+    model_name = model_name.strip()
+    if input_tokens < 0 or output_tokens < 0:
+        raise ValueError("Input tokens and output tokens must be non-negative.")
+    with open("data/model_cost.json") as cost_file:
+        cost = json.load(cost_file)
+        if model_name == "claude-haiku-5-5":
+            if input_tokens <= 100000 and output_tokens <= 100000:
+                price = (
+                    cost[model_name]["input_cost_below_100000"],
+                    cost[model_name]["output_cost_below_100000"],
+                )
+            elif input_tokens > 100000 and output_tokens > 100000:
+                price = (
+                    cost[model_name]["input_cost_above_100000"],
+                    cost[model_name]["output_cost_above_100000"],
+                )
+            elif input_tokens <= 100000 < output_tokens:
+                price = (
+                    cost[model_name]["input_cost_below_100000"],
+                    cost[model_name]["output_cost_above_100000"],
+                )
+            elif input_tokens > 100000 >= output_tokens:
+                price = (
+                    cost[model_name]["input_cost_above_100000"],
+                    cost[model_name]["output_cost_below_100000"],
+                )
+
+        elif model_name in ("claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5"):
+            price = cost[model_name]["input_cost"], cost[model_name]["output_cost"]
+
+        else:
+            raise ValueError("Unknown model name.")
+
+        return price
