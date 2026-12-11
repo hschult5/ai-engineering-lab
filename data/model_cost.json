@@ -16,5 +16,9 @@
     "input_cost_above_100000": 0.5,
     "output_cost_below_100000": 0.5,
     "output_cost_above_100000": 2.5
+  },
+  "status": {
+    "source": "https://platform.claude.com/docs/de/about-claude/pricing",
+    "date": "11.12.2026"
   }
 }

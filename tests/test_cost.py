@@ -60,17 +60,17 @@ test_data_retrieve_cost_not_correct = [
     ("CLAUDE-HAIKU-5-5", 1000, "Unknown model name."),
     ("claude-haiku", 1000, "Unknown model name."),
     # Negative input tokens
-    ("claude-haiku-5-5", -1, "Input tokens and output tokens must be non-negative."),
+    ("claude-haiku-5-5", -1, "Input tokens must be non-negative."),
     (
         "claude-haiku-5-5",
         -100000,
-        "Input tokens and output tokens must be non-negative.",
+        "Input tokens must be non-negative.",
     ),
-    ("claude-fable-5-2", -1, "Input tokens and output tokens must be non-negative."),
-    ("claude-opus-5-5", -1, "Input tokens and output tokens must be non-negative."),
-    ("claude-sonnet-5-5", -1, "Input tokens and output tokens must be non-negative."),
+    ("claude-fable-5-2", -1, "Input tokens must be non-negative."),
+    ("claude-opus-5-5", -1, "Input tokens must be non-negative."),
+    ("claude-sonnet-5-5", -1, "Input tokens must be non-negative."),
     # Validation priority
-    ("unknown-model", -1, "Input tokens and output tokens must be non-negative."),
+    ("unknown-model", -1, "Input tokens must be non-negative."),
 ]
 
 

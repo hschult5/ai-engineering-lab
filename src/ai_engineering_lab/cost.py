@@ -43,7 +43,7 @@ def estimate_cost(
 def retrieve_cost(model_name: str, input_tokens: int) -> tuple[float, float]:
     model_name = model_name.strip()
     if input_tokens < 0:
-        raise ValueError("Input tokens and output tokens must be non-negative.")
+        raise ValueError("Input tokens must be non-negative.")
 
     BASE_DIR = Path(__file__).resolve().parents[2]
     MODEL_COST_PATH = BASE_DIR / "data" / "model_cost.json"

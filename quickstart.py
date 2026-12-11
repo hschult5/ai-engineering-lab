@@ -1,9 +1,25 @@
+import os
+from pathlib import Path
+
 import anthropic
 from dotenv import load_dotenv
 
 from ai_engineering_lab.cost import estimate_cost, retrieve_cost
 
-load_dotenv()
+
+def load_config() -> None:
+    env_path = Path(".env")
+
+    if not env_path.is_file():
+        raise FileNotFoundError("The .env file is missing.")
+
+    load_dotenv(env_path)
+
+    if not os.getenv("ANTHROPIC_API_KEY"):
+        raise RuntimeError("ANTHROPIC_API_KEY is not configured.")
+
+
+load_config()
 client = anthropic.Anthropic()
 
 input_model_name = "claude-haiku-5-5"
@@ -24,7 +40,7 @@ for block in message.content:
         print(block.text)
 
 price_tokens_in, price_tokens_out = retrieve_cost(
-    message.model, message.usage.input_tokens, message.usage.output_tokens
+    message.model, message.usage.input_tokens
 )
 
 
