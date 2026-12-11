@@ -1,5 +1,4 @@
 import os
-from pathlib import Path
 
 import anthropic
 from dotenv import load_dotenv
@@ -8,18 +7,14 @@ from ai_engineering_lab.cost import estimate_cost, retrieve_cost
 
 
 def load_config() -> None:
-    env_path = Path(".env")
-
-    if not env_path.is_file():
-        raise FileNotFoundError("The .env file is missing.")
-
-    load_dotenv(env_path)
+    load_dotenv()
 
     if not os.getenv("ANTHROPIC_API_KEY"):
-        raise RuntimeError("ANTHROPIC_API_KEY is not configured.")
+        raise RuntimeError("Missing required environment variable: ANTHROPIC_API_KEY")
 
 
 load_config()
+
 client = anthropic.Anthropic()
 
 input_model_name = "claude-haiku-5-5"
