@@ -10,6 +10,7 @@ requires-python = ">=3.12"
 dependencies = [
     "anthropic>=2.18.0",
     "python-dotenv>=1.2.4",
+    "tiktoken>=0.14.0",
 ]
 
 [project.scripts]
@@ -24,4 +25,7 @@ dev = [
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
+]
+experiments = [
+    "transformers>=5.27.1",
 ]
